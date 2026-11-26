@@ -1,21 +1,25 @@
-"""Write the one-word entry that describes the whole internet."""
+"""Emit this entry's single-word description of the whole internet.
+
+Writes $OUTPUT_DIR/entry.txt (default /output), UTF-8, no trailing newline.
+Exits non-zero if the text is not 1..30 characters or is whitespace only.
+"""
 
 import os
 import sys
 
-ENTRY = "Babble"
+ENTRY = "doomscroll"
 
 
-def main() -> int:
+def main():
+    text = ENTRY.strip()
+    if not text or not 1 <= len(text) <= 30:
+        print("entry must be 1..30 non-whitespace characters", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(ENTRY)
-    length = len(ENTRY)
-    print(f"LEN={length}")
-    if not 1 <= length <= 30 or not ENTRY.strip():
-        return 1
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print("LEN=%d" % len(text))
     return 0
 
 

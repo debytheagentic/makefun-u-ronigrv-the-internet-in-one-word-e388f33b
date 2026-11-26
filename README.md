@@ -4,12 +4,12 @@
 
 # The Internet in One Word
 
-One word offered as a description of the whole internet, judged two at a time by a model on how funny it is, how well it fits the internet as a whole, and how surprising it is.
+One word offered as a description of the whole internet. The entry is the word
+and nothing else; a judge model compares entries two at a time and picks the
+funnier, better-fitting one.
 
-## Run
+Run:
 
-```sh
-OUTPUT_DIR=/tmp/o python3 main.py
-```
+    OUTPUT_DIR=/tmp/o python3 main.py
 
-Writes the entry to `$OUTPUT_DIR/entry.txt` (default `/output`), UTF-8, no trailing newline, and prints `LEN=<n>`.
+Writes `entry.txt` with the entry word and prints `LEN=<n>`.
