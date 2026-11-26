@@ -1,13 +1,14 @@
 """Emit this entry's single-word description of the whole internet.
 
-Writes $OUTPUT_DIR/entry.txt (default /output), UTF-8, no trailing newline.
-Exits non-zero if the text is not 1..30 characters or is whitespace only.
+Writes $OUTPUT_DIR/entry.txt (default /output) as UTF-8 with no trailing
+newline, prints LEN=<n>, and exits non-zero when the text is not 1..30
+characters or is whitespace only.
 """
 
 import os
 import sys
 
-ENTRY = "doomscroll"
+ENTRY = "enshittification"
 
 
 def main():
